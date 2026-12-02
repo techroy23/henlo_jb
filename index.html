@@ -2,26 +2,26 @@
 <html>
 	<head>
 		<title>HENlo - Homebrew Enabler</title>
-		
+
 		<meta name='viewport' content='width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0' />
 
 		<style type="text/css">
 			html, body {
 				overflow: hidden;
 			}
-			
+
 			p, b, i, span, li, h1, h2, h3, h4 {
 				font-family:Verdana;
 				font-size:28px;
 			}
-				
+
 			body {
 				color:white;
 				#background-image:linear-gradient(90deg, #0a6d00 0%, #33a128 45%, #0a6d00 100%); /* green */
 				#background-image:linear-gradient(90deg, #002ea2 0%, #0042e7 45%, #002ea2 100%);/* blue */
 				background-image:linear-gradient(90deg, #9e8003 0%, #cfa807 45%, #9e8003 100%); /* orange */
 			}
-			
+
 			.headertext {
 				padding-top:3px;
 				color:white; 
@@ -29,7 +29,7 @@
 				font-size:35px;
 				font-weight:bold;
 			}
-			
+
 			.line_top {
 				width:90%; 
 				border:0; 
@@ -45,7 +45,7 @@
 				background-image: linear-gradient(to right, rgba(200, 200, 200, 0), rgba(200, 200, 200, 0.30), rgba(200, 200, 200, 0));
 			}
 
-						
+
 			.button {
 			  background-color: rgba(255,255,255, 0.2);
 			  border: 0;
@@ -95,31 +95,31 @@
 				border:0px;  
 				border-color:blue;  
 				border-style:solid; 
-				
+
 				font-size:28px;
 				width:90%; 
 				#padding-top:40px;
 			}
-			
+
 			.buttonarea {
 				border:0px;  
 				border-color:red;  
 				border-style:solid; 
-				
+
 				position:fixed; 
-				
+
 				width:89%; 
 				left:6%;
-				
+
 				bottom:15px; 				
 			}
-			
+
 			.scrollbox {
 				font-size:25px;
 				text-align:left;
 				padding-left:5px; 
 				padding-right:10px; 
-				
+
 				width:calc(100% - 20px); 
 				height:calc(100% - 140px); 
 				overflow-y: scroll;
@@ -158,18 +158,296 @@
 				color: #FFFFFF;
 				#font-weight: bold;
 			}
-		</style>
+
+
+        /* HENlo dark redesign */
+        :root {
+            color-scheme: dark;
+            --page: #090b10;
+            --panel: rgba(18, 22, 31, .94);
+            --panel-border: rgba(190, 205, 235, .12);
+            --text: #f5f7fb;
+            --muted: #a8b0c0;
+            --accent: #b8ff5c;
+            --accent-ink: #101608;
+            --soft-accent: rgba(184, 255, 92, .12);
+            --radius: 24px;
+        }
+        html, body {
+            min-height: 100%;
+            width: 100%;
+            overflow-x: hidden;
+            overflow-y: auto;
+            margin: 0;
+            background: var(--page);
+        }
+        body {
+            box-sizing: border-box;
+            padding: clamp(20px, 6vh, 72px) 20px 36px;
+            color: var(--text);
+            background:
+                radial-gradient(ellipse at 15% 0%, rgba(184,255,92,.11), transparent 34rem),
+                radial-gradient(ellipse at 90% 85%, rgba(50,86,134,.16), transparent 30rem),
+                var(--page);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+            text-align: center;
+        }
+        body > center { display: block; width: 100%; }
+        #debug { display: none !important; }
+        body > center > img[ src="watermark.png" ] { display: none; }
+        #page_non_vita, #page_welcome, #page_unsupported, #page_update,
+        #page_updateinstructions, #page_readme, #page_changes, #page_hen {
+            box-sizing: border-box;
+            width: min(100%, 760px);
+            margin: 0 auto;
+            padding: clamp(25px, 5vw, 56px);
+            overflow: hidden;
+            text-align: left;
+            border: 1px solid var(--panel-border);
+            border-radius: var(--radius);
+            background: linear-gradient(145deg, rgba(255,255,255,.035), transparent 55%), var(--panel);
+            box-shadow: 0 30px 100px rgba(0,0,0,.38), 0 1px 0 rgba(255,255,255,.04) inset;
+            animation: henlo-arrive .42s ease-out both;
+        }
+        @keyframes henlo-arrive {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .headertext {
+            margin: 0 0 10px;
+            padding: 0;
+            color: var(--text);
+            font-size: clamp(30px, 5.5vw, 52px);
+            font-weight: 780;
+            letter-spacing: -.055em;
+            line-height: 1.05;
+        }
+        #page_non_vita .headertext::before {
+            display: block;
+            margin-bottom: 22px;
+            color: var(--accent);
+            content: "HENlo  /  VISITOR GUIDE";
+            font-size: 12px;
+            font-weight: 750;
+            letter-spacing: .16em;
+        }
+        #page_welcome .headertext::before,
+        #page_unsupported .headertext::before,
+        #page_update .headertext::before,
+        #page_updateinstructions .headertext::before,
+        #page_readme .headertext::before,
+        #page_changes .headertext::before,
+        #page_hen .headertext::before {
+            display: block;
+            margin-bottom: 22px;
+            color: var(--accent);
+            content: "HENlo  /  PLAYSTATION VITA";
+            font-size: 12px;
+            font-weight: 750;
+            letter-spacing: .16em;
+        }
+        .line_top, .line_bot { display: none; }
+        .contentcontainer { width: 100%; border: 0; font-size: 16px; }
+        .contentcontainer p, #page_non_vita p, #page_non_vita li {
+            color: var(--muted);
+            font-size: clamp(16px, 2.2vw, 18px);
+            line-height: 1.7;
+        }
+        #page_non_vita .contentcontainer > p:first-child {
+            margin: 18px 0 26px;
+            color: var(--text);
+            font-size: 19px;
+            line-height: 1.55;
+        }
+        #page_non_vita .contentcontainer > p:nth-child(2) {
+            margin: 0 0 12px;
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+        }
+        #page_non_vita ol {
+            display: grid;
+            gap: 10px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            counter-reset: vita-step;
+        }
+        #page_non_vita li {
+            position: relative;
+            box-sizing: border-box;
+            min-height: 58px;
+            padding: 15px 16px 15px 58px;
+            border: 1px solid var(--panel-border);
+            border-radius: 15px;
+            background: rgba(255,255,255,.025);
+            counter-increment: vita-step;
+        }
+        #page_non_vita li::before {
+            position: absolute;
+            left: 16px;
+            top: 15px;
+            color: var(--accent);
+            content: "0" counter(vita-step);
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: .05em;
+        }
+        .hiddenlink { color: var(--accent); font-weight: 750; text-decoration-thickness: 1px; text-underline-offset: 4px; overflow-wrap: anywhere; }
+        .buttonarea {
+            position: static;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 12px;
+            width: 100%;
+            margin-top: 30px;
+        }
+        .button {
+            min-height: 50px;
+            padding: 12px 21px;
+            border: 1px solid rgba(184,255,92,.45);
+            border-radius: 13px;
+            background: var(--accent);
+            color: var(--accent-ink);
+            box-shadow: 0 8px 24px rgba(184,255,92,.12);
+            font: 750 15px/1.2 Inter, ui-sans-serif, system-ui, sans-serif;
+            text-shadow: none;
+            transition: transform .16s ease, filter .16s ease, box-shadow .16s ease;
+        }
+        .button::before { display: none; }
+        .button:hover { background: var(--accent); filter: brightness(1.06); transform: translateY(-2px); }
+        .button:active { transform: translateY(1px) scale(.99); }
+        .button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+        #page_welcome .vita-introduction {
+            margin-top: 30px;
+            color: var(--muted);
+            font-size: 18px;
+            font-weight: 400;
+            line-height: 1.7;
+        }
+        #page_welcome .contentcontainer > p:nth-of-type(2) {
+            display: inline-flex;
+            margin: 12px 0 0;
+            padding: 9px 13px;
+            border: 1px solid var(--panel-border);
+            border-radius: 999px;
+            background: var(--soft-accent);
+            color: var(--accent);
+            font-size: 13px;
+            font-weight: 700;
+        }
+        .scrollbox { box-sizing: border-box; width: 100%; height: auto; max-height: 55vh; overflow-y: auto; padding: 8px 4px; font-size: 16px; }
+        .scrollbox p, .scrollbox li { color: var(--muted); font-size: 16px; line-height: 1.7; }
+        .scrollbox h1, .scrollbox b { color: var(--text); font-size: 20px; }
+        .scrollbox pre { white-space: pre-wrap; color: var(--muted); font-size: 14px; }
+        #page_hen .contentcontainer p { color: var(--muted); font-size: 17px; line-height: 1.65; }
+        #page_hen .contentcontainer p:first-of-type { color: var(--text); font-size: 21px; font-weight: 650; }
+        @media (max-width: 640px) {
+            body { padding: 18px 12px 26px; }
+            #page_non_vita, #page_welcome, #page_unsupported, #page_update,
+            #page_updateinstructions, #page_readme, #page_changes, #page_hen {
+                padding: 25px 19px;
+                border-radius: 20px;
+            }
+            #page_non_vita li { padding-right: 12px; }
+            .buttonarea { display: grid; grid-template-columns: 1fr 1fr; }
+            .buttonarea .button { min-width: 0; padding: 12px 10px; font-size: 14px; }
+            #page_welcome .buttonarea .button:first-child { grid-column: 1 / -1; }
+            .scrollbox { max-height: 58vh; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+        }
+
+        /* Legacy WebKit fallbacks for the Vita browser */
+        body { background-color: #090b10; }
+        #page_non_vita, #page_welcome, #page_unsupported, #page_update,
+        #page_updateinstructions, #page_readme, #page_changes, #page_hen {
+            background-color: #12161f;
+        }
+        #page_non_vita p, #page_non_vita li, .contentcontainer p,
+        .scrollbox p, .scrollbox li { font-size: 18px; }
+        .headertext { font-size: 42px; }
+        .buttonarea .button { float: none !important; }
+        @media (max-width: 640px) {
+            .buttonarea { display: flex; }
+            .buttonarea .button { flex: 1 1 42%; }
+            #page_welcome .buttonarea .button:first-child { flex-basis: 100%; }
+        }
+
+        .preview-consent { display: grid; gap: 14px; margin-top: 24px; padding: 18px; border: 1px solid rgba(184,255,92,.22); border-radius: 16px; background: rgba(184,255,92,.055); }
+        .preview-ack { display: flex; align-items: flex-start; gap: 12px; color: var(--muted); font-size: 14px; line-height: 1.55; cursor: pointer; }
+        .preview-ack input { flex: 0 0 20px; width: 20px; height: 20px; margin: 1px 0 0; accent-color: #b8ff5c; }
+        .preview-button { width: 100%; }
+        .preview-button:disabled { opacity: .48; filter: grayscale(.45); cursor: not-allowed; transform: none; box-shadow: none; }
+        .guide-next-step { margin: 22px 0 0; color: var(--muted); font-size: 14px !important; line-height: 1.6; }
+        .guide-next-step a { color: var(--accent); font-weight: 700; text-underline-offset: 3px; }
+        .preview-notice { padding: 12px 14px; border: 1px solid rgba(184,255,92,.24); border-radius: 12px; background: rgba(184,255,92,.08); color: var(--accent) !important; font-size: 14px !important; }
+        .preview-only .button:disabled { opacity: .45; cursor: not-allowed; }
+
+        /* Keep the page typography consistent with the dark visual system. */
+        p, b, i, span, li, h1, h2, h3, h4 { font-family: inherit; }
+        .headertext, .button { font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+        #page_non_vita .headertext { font-size: 42px; font-size: clamp(30px, 5.5vw, 52px); }
+        #page_welcome .headertext, #page_unsupported .headertext, #page_update .headertext,
+        #page_updateinstructions .headertext, #page_readme .headertext,
+        #page_changes .headertext, #page_hen .headertext { font-size: 36px; }
+        @media (max-width: 640px) {
+            #page_non_vita .headertext { font-size: 32px; }
+            #page_welcome .headertext, #page_unsupported .headertext, #page_update .headertext,
+            #page_updateinstructions .headertext, #page_readme .headertext,
+            #page_changes .headertext, #page_hen .headertext { font-size: 30px; }
+        }
+
+        #page_welcome > p[style*="margin-top"], .contentcontainer > br:first-child { display: none; }
+
+        #page_readme .scrollbox h2 { margin: 26px 0 8px; color: var(--text); font: 700 17px/1.35 Inter, ui-sans-serif, system-ui, sans-serif; letter-spacing: -.01em; }
+        #page_readme .scrollbox h2:first-child { margin-top: 0; }
+        #page_readme .scrollbox p, #page_readme .scrollbox li { color: var(--muted); font-size: 16px; line-height: 1.7; }
+        #page_readme .readme-links { margin: 0; padding-left: 21px; }
+        #page_readme .scrollbox a { color: var(--accent); font-weight: 700; text-underline-offset: 3px; }
+
+        #page_non_vita .visitor-tools { display: flex; gap: 12px; margin-top: 16px; }
+        #page_non_vita .visitor-tools .button { flex: 1 1 0; }
+        #page_non_vita .button--secondary { border-color: var(--panel-border); background: rgba(255,255,255,.035); color: var(--text); box-shadow: none; }
+        #page_non_vita .button--secondary:hover { background: rgba(255,255,255,.08); }
+        @media (max-width: 640px) {
+            #page_non_vita .visitor-tools { gap: 10px; }
+            #page_non_vita .visitor-tools .button { flex: 1 1 0; }
+        }
+
+        /* Fit the Vita welcome screen inside its 960x544 landscape viewport. */
+        @media (max-height: 600px) {
+            body { padding: 8px 20px; }
+            body > center {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                min-height: calc(100vh - 16px);
+            }
+            #page_welcome { padding: 25px 40px; }
+            #page_welcome .headertext::before { margin-bottom: 14px; }
+            #page_welcome .vita-introduction {
+                margin-top: 16px;
+                font-size: 18px;
+                line-height: 1.6;
+            }
+            #page_welcome .buttonarea { margin-top: 20px; justify-content: center; }
+        }
+</style>
 
 		<script>
 	
 		var agent = navigator.userAgent;
 		var firmware = "";
 		
-		if( agent.indexOf("PlayStation Vita") !== -1 ) {
+		var isVita = agent.indexOf("PlayStation Vita") !== -1;
+		if( isVita ) {
 			firmware = agent.substring(agent.indexOf("5.0 (") + 22, agent.indexOf(") Apple"));
-		} else { // NOT A VITA
-			window.stop();
-			window.location.href = 'http://guide.psp2.dev';
 		}
 
 		var fw_min = "3.65";
@@ -178,12 +456,12 @@
 		var unsupported = false;
 		var updateneeded = false;
 
-		if( firmware.localeCompare(fw_min) == -1 ) // firmware is lower than 3.65
+		if( isVita && firmware.localeCompare(fw_min) == -1 ) // firmware is lower than 3.65
 			updateneeded = true; 
-		if( firmware.localeCompare(fw_max) == 1 ) // firmware is higher than 3.74
+		if( isVita && firmware.localeCompare(fw_max) == 1 ) // firmware is higher than 3.74
 			unsupported = true;
 		
-		hideBar(); // to hide the address bar keep scrolling automatically
+		if( isVita ) hideBar(); // hide the address bar only on Vita
 
 		function hideBar() {
 			window.scrollBy(0,1);
@@ -196,54 +474,85 @@
 		} 
 		</script>
 	</head>
-	
+
 	<body>
 
 		<span id="debug" style="position:absolute; color:black; font-size:14px;">&#9733;</span>
 		<script>
 		document.getElementById("debug").innerHTML = "Detected ver: " + firmware;
 		</script>
-			
+
 		<center>
-		
+
 			<img src="watermark.png" width="400px" style="position:absolute; right:0%; bottom:0%; opacity:0.06; z-index:-1;">
-			
-				
+
+
+			<!-- NON-VITA VISITOR ---------------------------------------------------------------------------------------------------------------->
+			<div id="page_non_vita" style="display:none;">
+				<p class="headertext">Open HENlo on your PlayStation Vita</p>
+				<hr class="line_top"><hr class="line_bot">
+				<div class="contentcontainer">
+					<p>This jailbreak page must be opened in the PlayStation Vita browser.</p>
+					<p><strong>On your Vita:</strong></p>
+					<ol style="text-align:left;">
+						<li>Connect the Vita to the internet.</li>
+						<li>Open the Browser app on your Vita.</li>
+						<li>Enter this address: <a class="hiddenlink" href="__VITA_URL__">__VITA_URL__</a></li>
+						<li>When the HENlo page loads, follow its on-screen instructions.</li>
+					</ol>
+                    <div class="preview-consent">
+                        <label class="preview-ack" for="preview_acknowledgement">
+                            <input id="preview_acknowledgement" type="checkbox" onclick="document.getElementById('preview_exploit_button').disabled = !this.checked;">
+                            <span>I understand this preview is for viewing only. Use a PlayStation Vita to run HENlo.</span>
+                        </label>
+                        <button id="preview_exploit_button" class="button preview-button" type="button" disabled onclick="window.location.href = window.location.pathname + '?preview=1';">View the HENlo page</button>
+                    </div>
+                    <p class="guide-next-step">After HENlo, continue with the <a href="https://vita.hacks.guide/get-started">Vita Hacks getting-started guide</a>.</p>
+                    <div class="visitor-tools" aria-label="More information">
+                        <button class="button button--secondary" type="button" onclick="pagescroll('page_non_vita','page_readme')">Readme</button>
+                        <button class="button button--secondary" type="button" onclick="pagescroll('page_non_vita','page_changes')">Changelog</button>
+                    </div>
+				</div>
+			</div>
+			<script>
+			if( !isVita )
+				document.getElementById("page_non_vita").style.display = "block";
+			</script>
+
 			<!-- WELCOME ------------------------------------------------------------------------------------------------------------------------>	
 			<div id="page_welcome" style="display:none;">
 				<!-- Headline & Logo ------------------------------------------------------->
 				<p class="headertext">HENlo - a Playstation Vita Jailbreak</p>
 				<hr class="line_top"><hr class="line_bot">
 				<p style="margin-top:8px; font-size:25px;"><!--for PlayStation Vita & PlayStation TV--></p> <!-- &#9733;  -->
-				
+
 				<!-- Content -------------------------------------------------------------------->
 				<div class="contentcontainer">
 					<br>
-					<p>Welcome to HENlo<br>Unlock your Vita and run unofficial games and applications.</p>
+					<p class="vita-introduction">Welcome to HENlo<br>Unlock your Vita and run unofficial games and applications.</p>
 					<p>Supported Firmwares: 3.65 - 3.74</p>
+					<p id="preview_notice" class="preview-notice" style="display:none;">This is a safe preview of the HENlo page. The exploit can only be run in the PlayStation Vita browser.</p>
+					<p class="guide-next-step">Ready for the next steps? <a href="https://vita.hacks.guide/get-started">Open the Vita Hacks getting-started guide</a>.</p>
 				</div>
-				
+
 				<!-- Buttons -------------------------------------------------------------------->
 				<div class="buttonarea">
 					<button class="button" onclick="pagescroll('page_welcome','page_hen')">Unlock my Vita</button>
-					<br><br><br>
-					<button style="float:left;" class="button" onclick="pagescroll('page_welcome','page_readme')">Readme</button>
-					<button style="float:right;" class="button" onclick="pagescroll('page_welcome','page_changes')">Changelog</button>
 				</div>
 			</div>
 			<script>
-			if( updateneeded == false && unsupported == false )
+			if( isVita && updateneeded == false && unsupported == false )
 				document.getElementById("page_welcome").style.display = "block";
 			</script>
-		
-			
+
+
 			<!-- UNSUPPORTED ------------------------------------------------------------------------------------------------------------------------>		
 			<div id="page_unsupported" style="display:none;">
 				<!-- Headline & Logo ------------------------------------------------------->
 				<p class="headertext">HENlo - a Playstation Vita Jailbreak</p>
 				<hr class="line_top"><hr class="line_bot">
 				<p style="margin-top:8px; font-size:25px;"><!--for Firmwares 3.65 - 3.74--></p> <!-- &#9733;  -->
-				
+
 				<!-- Content -------------------------------------------------------------------->
 				<div class="contentcontainer">
 					<br>
@@ -254,21 +563,21 @@
 			if( unsupported )
 				document.getElementById("page_unsupported").style.display = "block";
 			</script>
-			
+
 			<!-- UPDATE ------------------------------------------------------------------------------------------------------------------------>		
 			<div id="page_update" style="display:none;">
 				<!-- Headline & Logo ------------------------------------------------------->
 				<p class="headertext">HENlo - a Playstation Vita Jailbreak</p>
 				<hr class="line_top"><hr class="line_bot">
 				<p style="margin-top:8px; font-size:25px;"><!--for Firmwares 3.65 - 3.74--></p> <!-- &#9733;  -->
-				
+
 				<!-- Content -------------------------------------------------------------------->
 				<div class="contentcontainer">
 					<br>
 					<p>This Firmware is not supported!</p>
-					<p>You need to manually update to 3.65 or higher!</p>
+					<p id="update_message">You need to manually update to 3.65 or higher!</p>
 				</div>
-				
+
 				<!-- Buttons -------------------------------------------------------------------->
 				<div class="buttonarea">
 					<button class="button" onclick="pagescroll('page_update','page_updateinstructions')">Update Instructions</button>
@@ -277,20 +586,19 @@
 			</div>
 			<script>
 			if( updateneeded ) {
+				document.getElementById("page_update").style.display = "block";
 				if (firmware == "3.60")
-					window.location.replace('http://henkaku.xyz');
-				else
-					document.getElementById("page_update").style.display = "block";
+					document.getElementById("update_message").innerHTML = 'Firmware 3.60 is not supported by HENlo. Visit <a href="http://henkaku.xyz">henkaku.xyz</a> manually for the appropriate guide.';
 			}
 			</script>
-			
+
 			<!-- UPDATE INSTRUCTIONS ------------------------------------------------------------------------------------------------------------------------>	
 			<div id="page_updateinstructions" style="display:none;">
 				<!-- Headline & Logo ------------------------------------------------------->
 				<p class="headertext">HENlo - a Playstation Vita Jailbreak</p>
 				<hr class="line_top"><hr class="line_bot">
 				<p style="margin-top:8px; font-size:25px;">Manual Update Instructions</p>
-				
+
 				<!-- Content -------------------------------------------------------------------->
 				<div class="contentcontainer">
 					<div class="scrollbox">
@@ -303,41 +611,45 @@
 					  </ol>
 					</div>
 				</div>
-				
+
 			</div>
 
 			<!-- README ------------------------------------------------------------------------------------------------------------------------>	
 			<div id="page_readme" style="display:none;">
 				<!-- Headline & Logo ------------------------------------------------------->
-				<p class="headertext">HENlo - a Playstation Vita Jailbreak</p>
+				<p class="headertext">HENlo for PlayStation Vita</p>
 				<hr class="line_top"><hr class="line_bot">
-				
+
 				<!-- Content -------------------------------------------------------------------->
 				<div class="contentcontainer">
 
 					<div class="scrollbox">
-						<b>What is HENlo?</b>
-						<p>HENlo is the fifth public jailbreak for PlayStation Vita and PlayStation TV. It is akin to jailbreaking your iPhone or rooting your Android device. It allows you to make kernel- and user-modifications, change the clock speed, install plugins, run homebrews and much
-						more.</p>
-						<br>
-						<b>What will it do to my device?</b>
-						<p>When you click "unlock", HENlo will exploit this console and load the henlo_jb bootstrap which you can then use to launch the taihenkaku framework as well as install the VitaDeploy toolbox.</p>
-						<br>
-						<b>Credits</b>
-						<p>HENlo exploit chain by TheFlow.</p>
-						<p>Jailbreak implementation by SKGleba.</p>
-						<p>This frontend by Freakler.</p>
-						<br>
+                        <h2>About HENlo</h2>
+                        <p>HENlo is a browser-based jailbreak for PlayStation Vita and PlayStation TV. On supported firmware, it starts the HENlo bootstrap and provides a path to homebrew tools and system customization.</p>
 
-					</div>
+                        <h2>What to expect</h2>
+                        <p>Open this page in the Vita Browser and choose Unlock to begin. HENlo runs its exploit chain and loads the henlo_jb bootstrap. From there, continue setup and install VitaDeploy as needed.</p>
+
+                        <h2>Supported firmware</h2>
+                        <p>HENlo supports system software versions 3.65 through 3.74.</p>
+
+                        <h2>Upstream projects</h2>
+                        <ul class="readme-links">
+                            <li><a href="https://github.com/TheOfficialFloW">TheFlow — HENlo exploit chain</a></li>
+                            <li><a href="https://github.com/skgleba">SKGleba — jailbreak implementation</a></li>
+                        </ul>
+
+                        <h2>Continue setup</h2>
+                        <p>For the next steps, follow the <a href="https://vita.hacks.guide/get-started">Vita Hacks getting-started guide</a>.</p>
+                    </div>
 				</div>
-				
+
 				<!-- Buttons -------------------------------------------------------------------->
 				<div class="buttonarea">
-				<button class="button" onclick="pagescroll('page_readme','page_welcome')">Go back</button>
+				<button class="button" onclick="pagescroll('page_readme','page_non_vita')">Go back</button>
 				</div>
 			</div>
-			
+
 			<!-- CHANGELOG -->	
 			<div id="page_changes" style="display:none;">
 				<!-- Headline & Logo -->
@@ -378,20 +690,20 @@
 						</pre>
 					</div>
 				</div>
-				
+
 				<!-- Buttons -->
 				<div class="buttonarea">
-				<button class="button" onclick="pagescroll('page_changes','page_welcome')">Go back</button>
+				<button class="button" onclick="pagescroll('page_changes','page_non_vita')">Go back</button>
 				</div>
 			</div>
-								
+
 			<!-- CONFIRM -->	
 			<div id="page_hen" style="display:none;">
 				<!-- Headline & Logo -->
 				<p class="headertext">HENlo - a Playstation Vita Jailbreak</p>
 				<hr class="line_top"><hr class="line_bot">
 				<p style="margin-top:8px; font-size:25px;"></p> <!-- &#9733;  -->
-				
+
 				<!-- Content -->
 				<div class="contentcontainer">
 					<br>
@@ -399,16 +711,42 @@
 					<p>After the process is complete, the Web Browser will close automatically and launch the <b>henlo_jb bootstrap</b>.</p>
 					<br>
 					<p>Press "Unlock" to begin..</p>
+					<p id="preview_confirmation_note" class="preview-notice" style="display:none;">Preview only. Return to this page in the PlayStation Vita browser to run HENlo.</p>
 				</div>
-				
+
 				<!-- Buttons -->
 				<div class="buttonarea">
 					<button style="float:left;" class="button" onclick="pagescroll('page_hen','page_welcome')">Cancel</button>
 					<button style="float:right;" class="button" onclick="location.href = 'go'">Unlock</button>
 				</div>
 			</div>
-			
+
 		</center>	
+
+        <script>
+        (function () {
+            var isPreviewRequested = /[?&]preview=1(?:&|$)/.test(window.location.search);
+            var isRealVitaBrowser = navigator.userAgent.indexOf("PlayStation Vita") !== -1;
+            if (!isPreviewRequested || isRealVitaBrowser) return;
+            document.body.className += " preview-only";
+            document.getElementById("page_non_vita").style.display = "none";
+            document.getElementById("page_welcome").style.display = "block";
+            document.getElementById("preview_notice").style.display = "block";
+            document.getElementById("preview_confirmation_note").style.display = "block";
+            var welcomeUnlockButton = document.querySelector("#page_welcome .buttonarea .button");
+            if (welcomeUnlockButton) {
+                welcomeUnlockButton.disabled = true;
+                welcomeUnlockButton.textContent = "Preview only — use a Vita to unlock";
+            }
+            var exploitLaunchButton = document.querySelector("#page_hen .buttonarea button:last-child");
+            if (exploitLaunchButton) {
+                exploitLaunchButton.disabled = true;
+                exploitLaunchButton.removeAttribute("onclick");
+                exploitLaunchButton.textContent = "Preview only";
+            }
+        })();
+        </script>
+
 	</body>
-	
+
 </html>	
