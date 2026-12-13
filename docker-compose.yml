@@ -1,34 +1,32 @@
-# =============================================================================
-# HENlo Jailbreak - Docker Compose
-# =============================================================================
-# Quick-start configuration for the HENlo jailbreak web server.
-#
-# Usage:
-#   docker compose up -d
-#   docker compose down
-#
-# The server will be available on port 8888 on your host machine.
-# Visit http://<host-ip>:8888 in your PS Vita browser to launch the jailbreak.
-# =============================================================================
-
 services:
   henlo:
-    build:
-      context: .
-      dockerfile: Dockerfile
+    build: .
     image: henlo_jb:latest
     container_name: henlo_jb
+    network_mode: bridge
     ports:
-      # Map host port 8888 to container port 8888
-      # Change the left side if port 8888 is already in use:
-      #   "9090:8888"
-      - "10.0.0.20:10008:8888"
+      - "${HENLO_BIND_IP:-0.0.0.0}:${HENLO_HOST_PORT:-3000}:3000"
     environment:
-      # Override default port with PORT env var if needed
-      PORT: 8888
+      PORT: 3000
       VITA_URL: ${VITA_URL:-https://vitajb.12388321.xyz/}
     restart: unless-stopped
-    # Read-only filesystem except for /tmp (defense in depth)
     read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
     tmpfs:
-      - /tmp
+      - /tmp:rw,noexec,nosuid,nodev,size=16m
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:3000/health', timeout=3).close()"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    mem_limit: 128m
+    pids_limit: 96

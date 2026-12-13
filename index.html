@@ -456,16 +456,15 @@
 		var unsupported = false;
 		var updateneeded = false;
 
-		if( isVita && firmware.localeCompare(fw_min) == -1 ) // firmware is lower than 3.65
+		if( isVita && firmware.localeCompare(fw_min) < 0 ) // firmware is lower than 3.65
 			updateneeded = true; 
-		if( isVita && firmware.localeCompare(fw_max) == 1 ) // firmware is higher than 3.74
+		if( isVita && firmware.localeCompare(fw_max) > 0 ) // firmware is higher than 3.74
 			unsupported = true;
 		
 		if( isVita ) hideBar(); // hide the address bar only on Vita
 
 		function hideBar() {
 			window.scrollBy(0,1);
-			scrolldelay = setTimeout(hideBar,10);
 		}
 	
 		function pagescroll(hide,show) {
@@ -479,7 +478,7 @@
 
 		<span id="debug" style="position:absolute; color:black; font-size:14px;">&#9733;</span>
 		<script>
-		document.getElementById("debug").innerHTML = "Detected ver: " + firmware;
+		document.getElementById("debug").textContent = "Detected ver: " + firmware;
 		</script>
 
 		<center>
