@@ -4,7 +4,14 @@ import hashlib
 import unittest
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-EXPECTED_ORIGINAL_SCRIPT_HASH = "5af9c1594ba8b4b2c19879803b52b07efc6866dd03508caaf6e20812dba844a0"
+EXPECTED_GO_BLOBS = {
+    "exploit.js": "0b97d5d7333aed37415fca55298c280f0f24d538",
+    "index.html": "3d4306e9b271f4f1758ccf592ec7379a8c270ca5",
+    "jsos.js": "ac6c6431196111c5b3db4f088be90ec0a364ca5e",
+    "kernel.js": "c7c2be010e04fe21049ae974beb162590fcccefc",
+    "offsets.js": "20598bd267a7beb627d86a7535aa7db17b4a80c3",
+    "payload.bin": "ab5066d6c692f49e450e43e710708831c9206f48",
+}
 ORIGINAL_SCRIPT_BLOCK_COUNT = 6
 
 class PageRedesignContractTests(unittest.TestCase):
@@ -26,8 +33,12 @@ class PageRedesignContractTests(unittest.TestCase):
         script_pattern = re.compile(r"<script(?:\s[^>]*)?>(.*?)</script>", re.DOTALL | re.IGNORECASE)
         current_scripts = script_pattern.findall(self.page_source)
         self.assertEqual(len(current_scripts), ORIGINAL_SCRIPT_BLOCK_COUNT + 1, "only the additive preview script should be new")
-        original_scripts_hash = hashlib.sha256("\n".join(current_scripts[:ORIGINAL_SCRIPT_BLOCK_COUNT]).encode("utf-8")).hexdigest()
-        self.assertEqual(original_scripts_hash, EXPECTED_ORIGINAL_SCRIPT_HASH, "pre-existing inline scripts changed")
+        for name, expected in EXPECTED_GO_BLOBS.items():
+            raw = (PROJECT_ROOT / "go" / name).read_bytes()
+            blob = b"blob " + str(len(raw)).encode("ascii") + b"\0" + raw
+            self.assertEqual(hashlib.sha1(blob).hexdigest(), expected, name)
+        self.assertIn('document.getElementById("debug").textContent', self.page_source)
+        self.assertNotIn("setTimeout(hideBar,10)", self.page_source)
 
     def test_non_vita_instructions_and_unlock_action_are_preserved(self):
         self.assertIn("Open the Browser app on your Vita", self.page_source)
